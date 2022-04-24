@@ -53,7 +53,7 @@ Here is the typical `index.html` to run the "debug" version :
   <script src="xows/xows_base.js"></script> <!-- Base functions and constants -->
   <script src="xows/xows_l10n.js"></script> <!-- l10n Module -->
   <script src="xows/xows_xml.js"></script>  <!-- XML Module -->
-  <script src="xows/xows_sasl.js"></script> <!-- SALS Module -->
+  <script src="xows/xows_sasl.js"></script> <!-- SASL Module -->
   <script src="xows/xows_sck.js"></script>  <!-- WebSocket interface Module -->
   <script src="xows/xows_xmp.js"></script>  <!-- XMPP Protocol interface Module -->
   <script src="xows/xows_cach.js"></script> <!-- Cache & Local Storage Module -->
