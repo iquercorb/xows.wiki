@@ -4,6 +4,11 @@
 
 The XOWS files should ideally be placed in a dedicated folder within the web server (or virtual host) document root, meaning, next to the index file. 
 
+```
+document_root/xows/              -- XOWS library files
+document_root/index.html         -- Virtual host index file
+```
+
 Depending if you want to run the "debug" version or "release" (minified) version, you have to write index.html file with proper script loading sequence.
 
 Here is the typical `index.html` to run the "release" (minified) version :
