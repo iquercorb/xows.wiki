@@ -19,6 +19,7 @@ Here is the typical `index.html` to run the "release" (minified) version :
 <body></body>
 <script>
 var options = {
+  "root"            : "xows",                                  //< Library path (root folder)
   "url"             : "wss://xmppserver.tld/xmpp-websocket/",  //< WebSocket address
   "domain"          : "xmppserver.tld",                        //< XMPP server domain
   "locale"          : "en",                                    //< Interface language
@@ -59,6 +60,7 @@ Here is the typical `index.html` to run the "debug" version, **notice that file 
 <body></body>
 <script>
 var options = {
+  "root"            : "xows",                                  //< Library path (root folder)
   "url"             : "wss://xmppserver.tld/xmpp-websocket/",  //< WebSocket address
   "domain"          : "xmppserver.tld",                        //< XMPP server domain
   "locale"          : "en",                                    //< Interface language
