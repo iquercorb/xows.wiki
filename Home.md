@@ -30,6 +30,7 @@ var options = {
   "legacy_vcard"    : true,                                    //< Use the legacy XEP-0054 vcard-temp instead of XEP-0292 vCard4
   "vcard4_notify"   : false,                                   //< Enable XEP-0292 vCard4 Pubsub notifications
   "avatar_notify"   : false,                                   //< Enable XEP-0084 Avatar Pubsub notifications
+  "login_delay"     : 2000                                     //< Delay (in milliseconds) between registration and failed attempts 
 };
 xows_init(options);
 </script>
@@ -71,6 +72,7 @@ var options = {
   "legacy_vcard"    : true,                                    //< Use the legacy XEP-0054 vcard-temp instead of XEP-0292 vCard4
   "vcard4_notify"   : false,                                   //< Enable XEP-0292 vCard4 Pubsub notifications
   "avatar_notify"   : false,                                   //< Enable XEP-0084 Avatar Pubsub notifications
+  "login_delay"     : 2000                                     //< Delay (in milliseconds) between registration and failed attempts 
 };
 xows_init(options);
 </script>
