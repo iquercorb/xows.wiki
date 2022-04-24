@@ -63,8 +63,8 @@ var options = {
   "domain"          : "xmppserver.tld",                        //< XMPP server domain
   "locale"          : "en",                                    //< Interface language
   "theme"           : "dark",                                  //< Interface theme folder (only one available for now)
-  "verbose"         : 1,                                       //< Verbosity level (greater number = higher verbosity)
-  "uncache"         : false,                                   //< Bypass browser caching mechanism (development purpose)
+  "verbose"         : 3,                                       //< Verbosity level (greater number = higher verbosity)
+  "uncache"         : true,                                    //< Bypass browser caching mechanism (development purpose)
   "allow_register"  : true,                                    //< Enable the XMPP account registration interface.
   "legacy_vcard"    : true,                                    //< Use the legacy XEP-0054 vcard-temp instead of XEP-0292 vCard4
   "vcard4_notify"   : false,                                   //< Enable XEP-0292 vCard4 Pubsub notifications
