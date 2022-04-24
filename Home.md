@@ -42,7 +42,7 @@ xows_init(options);
 </html>
 ```
 
-Here is the typical `index.html` to run the "debug" version, **notice that file loading order is crucial** :
+Here is the typical `index.html` to run the "debug" version :
 ```
 <!doctype html>
 <html>
