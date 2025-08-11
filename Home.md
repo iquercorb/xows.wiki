@@ -3,5 +3,5 @@ You will find here some documentations to deploy and configure your own instance
 
 # table of contents
 
-* ### [Installation guide](https://github.com/iquercorb/xows/wiki/1.-Installation-guide)
-* ### [Client options](https://github.com/iquercorb/xows/wiki/2.-Client-options)
+* [Installation guide](https://github.com/iquercorb/xows/wiki/1.-Installation-guide)
+* [Client options](https://github.com/iquercorb/xows/wiki/2.-Client-options)
