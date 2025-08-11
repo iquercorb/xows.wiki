@@ -1,15 +1,15 @@
 # Welcome
 ```
-                                  ____       ____
-                                  \   \     /   /
-                                   \    \_/    /
-                              .   .-           -.   .
-                             /|  /   -.     .-   \  |\
-                            | \_/  |___\   /___|  \_/ |
-                            .                         .
-                             \.__       ___       __./
-                                 /     /   \     \
-                                /_____/     \_____\
+                                          ____       ____
+                                          \   \     /   /
+                                           \    \_/    /
+                                      .   .-           -.   .
+                                     /|  /   -.     .-   \  |\
+                                    | \_/  |___\   /___|  \_/ |
+                                    .                         .
+                                     \.__       ___       __./
+                                         /     /   \     \
+                                        /_____/     \_____\
 ```
 You will find here some documentations to deploy and configure your own instance of Xows Web Client.
 
