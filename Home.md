@@ -88,21 +88,26 @@ This indicates to append random prefixes to all URL used to download asset files
 ``` js
 "login_force_domain"  : "",           //< Optional domain to append (enforce) to XMPP login username
 ```
+This is used to enforce the XMPP host domain for users login. Setting this option allow user to simply enter an username rather than their full XMPP address (JID), the value specified in this option will then be automatically appended to its entered username. For example is you specify `example.org`, when user login using `hector` username, Xows will actually use the `hector@example.org` JID as login. **This option also apply for user registration.**
 
 #### `login_fail_delay`
 ``` js
 "login_fail_delay"    : 2,            //< Anti-bruteforce temporization delay (seconds) after each failed login attempts
 ```
+This defines the delay, in seconds, Xows waits before showing an error and allowing user can try to login again in case of login fail. XMPP servers usually reply very quickly on user login fail, this may look strange to users, this also allow some flood or brute-force attack. This option allow to set a fake loading time that temporize failed login attempts.
 
 ### Connection recovery options
 #### `resume_timeout`
 ``` js
 "resume_timeout"      : 5,             //< Delay (minutes) before definitive abortion of connection recovery
 ```
+This define the timeout, in minutes, after which Xows will abandon connection recovery and returns to login page (showing connection error message).
+
 #### `resume_try_delay`
 ``` js
 "resume_try_delay"    : 5,             //< Connection recovery delay (seconds) to wait between each attempts
 ```
+This define the delay, in seconds, Xows waits between each reconnect attempts during the connection recovery process. This delay apply right after connection loss, that is, if Xows encounter abnormal socket close, it will waits this delay before trying to reconnect.
 
 ### Interface (GUI) options
 #### `gui_theme`
