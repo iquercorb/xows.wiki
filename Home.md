@@ -1,4 +1,3 @@
-# Welcome
 ```
                                           ____       ____
                                           \   \     /   /
@@ -11,6 +10,8 @@
                                          /     /   \     \
                                         /_____/     \_____\
 ```
+
+# Welcome
 You will find here some documentations to deploy and configure your own instance of Xows Web Client.
 
 # table of contents
