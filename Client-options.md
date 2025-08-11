@@ -1,7 +1,3 @@
-## Client options
-
-Xows provides global options that allow you to customize some aspect of the application behavior. Here are the detailed explanation of each of them.
-
 ### Library base options
 
 #### `lib_path`
