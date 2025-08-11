@@ -178,7 +178,7 @@ Notice that this option only enable or disable incoming notifications and does n
 ### Cient external services
 #### `cli_extern_services`
 ``` js
-// Manually defined XMPP External Services (following XEP-0215 schemas)
+// Manually defined XMPP External Services
 "cli_extern_services" : [ { type:"stun",                      
                             transport:"udp",
                             host:"stun.example.net",
@@ -190,3 +190,6 @@ Notice that this option only enable or disable incoming notifications and does n
                             port:"3478",
                             secret:"7d77f8a6ac0bc041959af2abe460" } ]
 ```
+This options allow to specify external services information that are not part of the XMPP protocol but may be required for some features. 
+
+Currently, the only external service that Xows may need are STUN and TURN servers for Media Call sessions (via WebRTC). If the XMPP server does not provides such information, or if you want to add more, you can specify it there. External services information must be provided as the example above, an array of dictionary objects.
