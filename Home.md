@@ -1,85 +1,38 @@
 ## Quick start guide
 
-### Web Client setup
+### Prerequisites
 
-The XOWS files should ideally be placed in a dedicated folder within the web server (or virtual host) document root, meaning, next to the index file. 
+Xows is not (for now) a standalone application but a Web Client, it therefore needs some prerequisites.
 
+##### An HTTP(S) Web Server (or simply, a Web Hosting space)
+Since it is a Web Client, it works only inside a browser window as a web page (it needs a web page as "entry point"). Therefore, to run and use it, you need to deploy it on a web server and accessing it through an URL, like any other web site. It however does not require any other thing than proper HTTP access to script and asset files. No need for database nor specific CGI/Php configuration.
+
+##### A WebSocket-capable XMPP Server
+Since it is only a Client that works over WebSocket protocol, you'll have to connect it to an **XMPP server that allows WebSocket connection**. Majors XMPP service software (Prosody, Ejabberd, etc.) now provides such feature, but they usually needs specific configuration to enable it.
+
+### Installation / deployment
+
+The deployment is fairly straightforward, you simply have to put Xows files into your web hosting space, making them accessible like a web site. 
+
+#### Web Portal setup
+
+The web client itself needs an HTML page as "entry point". This page must load application script (JavaScript) files using `<script>` element within HTML `<header>`, and have another `<script>` section where application options are defined and application initialization function is called (to run the application). Examples for such web page are provided here:
+
+- [index.html](https://github.com/iquercorb/xows/blob/main/index.html)
+- [debug.html](https://github.com/iquercorb/xows/blob/main/debug.html)
+
+Notice that on client browser side, the application will dynamically download then incorporates its assets (interface) within this web page. The HTML page `<body>` will be filled with application GUI, style sheets will also be loaded and even dynamically generated in part.
+
+**The HTML "entry point" web page does not necessarily have to lie aside Xows files**, you can put the Xows files within a subfolder. In this case, take care to properly setup scripts path and adjust configuration accordingly to allow application to found asset files. As example, here is how you should modify the provided example [index.html](https://github.com/iquercorb/xows/blob/main/index.html) page in case you put Xows files within an `xows` subfolder:
+
+``` html
+<script src="xows/xows.min.js"></script>
 ```
-document_root/xows/              -- XOWS library files
-document_root/index.html         -- Virtual host index file
-```
-
-Depending if you want to run the "debug" version or "release" (minified) version, you have to write `index.html` file with proper script loading sequence.
-
-Here is the typical `index.html` to run the "release" (minified) version :
-```
-<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>XOWS</title>
-  <script src="xows/xows.min.js"></script>
-</head>
-<body></body>
-<script>
-var options = {
-  "root"            : "xows",                                  //< Library path (root folder)
-  "url"             : "wss://xmppserver.tld/xmpp-websocket/",  //< WebSocket address
-  "domain"          : "xmppserver.tld",                        //< XMPP server domain
-  "locale"          : "en",                                    //< Interface language
-  "theme"           : "dark",                                  //< Interface theme folder (only one available for now)
-  "verbose"         : 1,                                       //< Verbosity level (greater number = higher verbosity)
-  "uncache"         : false,                                   //< Bypass browser caching mechanism (development purpose)
-  "allow_register"  : true,                                    //< Enable the XMPP account registration interface.
-  "legacy_vcard"    : true,                                    //< Use the legacy XEP-0054 vcard-temp instead of XEP-0292 vCard4
-  "vcard4_notify"   : false,                                   //< Enable XEP-0292 vCard4 Pubsub notifications
-  "avatar_notify"   : false,                                   //< Enable XEP-0084 Avatar Pubsub notifications
-  "login_delay"     : 2000                                     //< Delay (in milliseconds) between registration and failed attempts 
-};
-xows_init(options);
-</script>
-</html>
+``` js
+  // Set options
+  const options = {
+    // Base configuration
+    "lib_path"            : "/xows",                                //< Path to XOWS files (relative to HTTP base URL)
 ```
 
-Here is the typical `index.html` to run the "debug" version :
-```
-<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>XOWS</title>
-  <script src="xows/xows_base.js"></script> <!-- Base functions and constants -->
-  <script src="xows/xows_l10n.js"></script> <!-- l10n Module -->
-  <script src="xows/xows_xml.js"></script>  <!-- XML Module -->
-  <script src="xows/xows_sasl.js"></script> <!-- SASL Module -->
-  <script src="xows/xows_sck.js"></script>  <!-- WebSocket interface Module -->
-  <script src="xows/xows_xmp.js"></script>  <!-- XMPP Protocol interface Module -->
-  <script src="xows/xows_cach.js"></script> <!-- Cache & Local Storage Module -->
-  <script src="xows/xows_cli.js"></script>  <!-- Main Client Module -->
-  <script src="xows/xows_tpl.js"></script>  <!-- HTML Templates Module -->
-  <script src="xows/xows_doc.js"></script>  <!-- DOM Managment Module -->
-  <script src="xows/xows_gui.js"></script>  <!-- User interface Module -->
-  <script src="xows/xows_init.js"></script> <!-- Main initialization functions -->
-</head>
-<body></body>
-<script>
-var options = {
-  "root"            : "xows",                                  //< Library path (root folder)
-  "url"             : "wss://xmppserver.tld/xmpp-websocket/",  //< WebSocket address
-  "domain"          : "xmppserver.tld",                        //< XMPP server domain
-  "locale"          : "en",                                    //< Interface language
-  "theme"           : "dark",                                  //< Interface theme folder (only one available for now)
-  "verbose"         : 3,                                       //< Verbosity level (greater number = higher verbosity)
-  "uncache"         : true,                                    //< Bypass browser caching mechanism (development purpose)
-  "allow_register"  : true,                                    //< Enable the XMPP account registration interface.
-  "legacy_vcard"    : true,                                    //< Use the legacy XEP-0054 vcard-temp instead of XEP-0292 vCard4
-  "vcard4_notify"   : false,                                   //< Enable XEP-0292 vCard4 Pubsub notifications
-  "avatar_notify"   : false,                                   //< Enable XEP-0084 Avatar Pubsub notifications
-  "login_delay"     : 2000                                     //< Delay (in milliseconds) between registration and failed attempts 
-};
-xows_init(options);
-</script>
-</html>
-```
+#### XMPP connection configuration
