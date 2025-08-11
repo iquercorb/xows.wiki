@@ -157,7 +157,7 @@ This allow to keep consistency in displayed default avatars within the Xows web 
 ```
 If enabled, this indicates to the XMPP server that the client (Xows) want to receive Native Bookmarks (XEP-0402) notifications. 
 
-Notice that this option only enable or disable incoming notification and does not disable the Native Bookmarks (XEP-0402) feature. This option may be disabled to lower network traffic.
+Notice that this option only enable or disable incoming notifications and does not disable the Native Bookmarks (XEP-0402) feature. This option may be disabled to lower network traffic.
 
 #### `cli_pepnotify_nick`
 ``` js
@@ -165,7 +165,7 @@ Notice that this option only enable or disable incoming notification and does no
 ```
 If enabled, this indicates to the XMPP server that the client (Xows) want to receive User Nickname (XEP-0172) notifications. 
 
-Notice that this option only enable or disable incoming notification and does not disable the User Nickname (XEP-0172) feature. This option may be disabled to lower network traffic.
+Notice that this option only enable or disable incoming notifications and does not disable the User Nickname (XEP-0172) feature. This option may be disabled to lower network traffic.
 
 #### `cli_pepnotify_avat`
 ``` js
@@ -173,7 +173,7 @@ Notice that this option only enable or disable incoming notification and does no
 ```
 If enabled, this indicates to the XMPP server that the client (Xows) want to receive User Avatar (XEP-0084) notifications. 
 
-Notice that this option only enable or disable incoming notification and does not disable the User Avatar (XEP-0084) feature. This option may be disabled to lower network traffic.
+Notice that this option only enable or disable incoming notifications and does not disable the User Avatar (XEP-0084) feature. This option may be disabled to lower network traffic.
 
 ### Cient external services
 #### `cli_extern_services`
