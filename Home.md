@@ -107,35 +107,47 @@ This define the timeout, in minutes, after which Xows will abandon connection re
 ``` js
 "resume_try_delay"    : 5,             //< Connection recovery delay (seconds) to wait between each attempts
 ```
-This define the delay, in seconds, Xows waits between each reconnect attempts during the connection recovery process. This delay apply right after connection loss, that is, if Xows encounter abnormal socket close, it will waits this delay before trying to reconnect.
+This define the delay, in seconds, Xows waits between each reconnect attempts during the connection recovery process. This delay apply right after connection loss, that is, if Xows encounter abnormal socket close, it will waits this delay before trying to reconnect. Notice that browser may apply a throttling mechanism that will actually make this delay longer after several failed attempts.
 
 ### Interface (GUI) options
 #### `gui_theme`
 ``` js
 "gui_theme"           : "dark",         //< Interface theme (folder within /theme subdirectory)
 ```
+Specifies the GUI theme subfolder. This is where Xows will seek to download asset files for GUI interface. Theme (GUI) asset files has to be located in a subfolder within the `\theme` subfolder, this options specify that subfolder, it is used to complete the path to files. Currently there is only one available theme: `dark`.
+
 #### `gui_locale`
 ``` js
 "gui_locale"          : "en-US",        //< Preferred Localization (among available ones)
 ```
+Specifies the Locale to use for GUI. This is used for some browser related features, but above all to download translation JSON database and setup related mechanisms. You can set this option to the locale you want, however if translation JSON database doesn't exists for this locale, the default (english) will be used to display GUI texts.
+
 #### `gui_allow_register`
 ``` js
 "gui_allow_register"  : true,           //< Allow XMPP account register via Login page
 ```
+This enables or disable link for user registration in the login page, allowing users to register new account to XMPP server. Unless this option is set to true, user cannot access to Registration page.
+
 #### `gui_archive_delay`
 ``` js
 "gui_archive_delay"   : 500,            //< Delay (milliseconds) to validate fetch for older history messages
 ```
+Specifies the delay, in milliseconds, to validate a query to the XMPP server for more archived messages. When user scroll up to fetch older messages which are not currently loaded, Xows waits for user to stays at the top of history during the specified delay before actually send a query to gather more messages. That is, if user only quickly go up and back down right after, query is not sent.
 
 ### Client behavior options
 #### `cli_archive_count`
 ``` js
 "cli_archive_count"   : 50,             //< Minimum count of history message to fetch each iteration (MAM query)
 ```
+Specifies the minimum count of (visible) chat history archived message to gather for each query. Notice that this is a *minimum* and not a *maximum*, because query mechanism may, in some circumstances, collect a little more message than requested (but never more than available of course).
+
 #### `cli_avat_autopub`
 ``` js
 "cli_avat_autopub"    : true,           //< Auto-publish the default generated Avatar if none exists for user
 ```
+Indicates to publish (to the XMPP server) the default generated user Avatar if none is available. User avatar image is stored in and managed by the XMPP server, however, for aesthetic purposes, Xows generates local default avatar images to be displayed if none if available from server. If this option is enabled, this default generated avatar image will be automatically publish to the XMPP server to actually being the user avatar (not only locally). 
+
+This allow to keep consistency in displayed default avatars within the Xows web client itself for those who use Xows (since default generated avatar may change color depending context). However, notice that once avatar is published, it will be displayed to all other XMPP users independently the client they use.
 
 ### Client features
 
