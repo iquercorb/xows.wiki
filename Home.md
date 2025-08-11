@@ -82,3 +82,85 @@ This indicates to load the `style.min.css` file rather than `style.css` file fro
 ```
 This indicates to append random prefixes to all URL used to download asset files, in the fashion `/asset.html?x9lmb7` to ensure browser will not use its cached data. Unless for development or debugging, this option should be disabled.
 
+### User Login options
+
+#### `login_force_domain`
+``` js
+"login_force_domain"  : "",           //< Optional domain to append (enforce) to XMPP login username
+```
+
+#### `login_fail_delay`
+``` js
+"login_fail_delay"    : 2,            //< Anti-bruteforce temporization delay (seconds) after each failed login attempts
+```
+
+### Connection recovery options
+#### `resume_timeout`
+``` js
+"resume_timeout"      : 5,             //< Delay (minutes) before definitive abortion of connection recovery
+```
+#### `resume_try_delay`
+``` js
+"resume_try_delay"    : 5,             //< Connection recovery delay (seconds) to wait between each attempts
+```
+
+### Interface (GUI) options
+#### `gui_theme`
+``` js
+"gui_theme"           : "dark",         //< Interface theme (folder within /theme subdirectory)
+```
+#### `gui_locale`
+``` js
+"gui_locale"          : "en-US",        //< Preferred Localization (among available ones)
+```
+#### `gui_allow_register`
+``` js
+"gui_allow_register"  : true,           //< Allow XMPP account register via Login page
+```
+#### `gui_archive_delay`
+``` js
+"gui_archive_delay"   : 500,            //< Delay (milliseconds) to validate fetch for older history messages
+```
+
+### Client behavior options
+#### `cli_archive_count`
+``` js
+"cli_archive_count"   : 50,             //< Minimum count of history message to fetch each iteration (MAM query)
+```
+#### `cli_avat_autopub`
+``` js
+"cli_avat_autopub"    : true,           //< Auto-publish the default generated Avatar if none exists for user
+```
+
+### Client features
+
+#### `cli_pepnotify_bkms`
+``` js
+"cli_pepnotify_bkms"  : true,           //< Request for Native Bookmarks (XEP-0402) PEP notifications
+```
+
+#### `cli_pepnotify_nick`
+``` js
+"cli_pepnotify_nick"  : true,           //< Request for User Nickname (XEP-0172) PEP notifications
+```
+
+#### `cli_pepnotify_avat`
+``` js
+"cli_pepnotify_avat"  : true,           //< Request for User Avatar (XEP-0084) PEP notifications
+```
+
+### Cient external services
+#### `cli_extern_services`
+``` js
+// Manually defined XMPP External Services (following XEP-0215 schemas)
+"cli_extern_services" : [ { type:"stun",                      
+                            transport:"udp",
+                            host:"stun.example.net",
+                            port:"3478" },
+
+                          { type:"turn",
+                            transport:"udp",
+                            host:"turn.example.net",
+                            port:"3478",
+                            secret:"7d77f8a6ac0bc041959af2abe460" } ]
+```
