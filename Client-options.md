@@ -58,13 +58,13 @@ This defines the delay, in seconds, Xows waits before showing an error and allow
 ``` js
 "resume_timeout"      : 5,             //< Delay (minutes) before definitive abortion of connection recovery
 ```
-This define the timeout, in minutes, after which Xows will abandon connection recovery and returns to login page (showing connection error message).
+This define the timeout, in **minutes**, after which Xows will abandon connection recovery and returns to login page (showing connection error message).
 
 #### `resume_try_delay`
 ``` js
 "resume_try_delay"    : 5,             //< Connection recovery delay (seconds) to wait between each attempts
 ```
-This define the delay, in seconds, Xows waits between each reconnect attempts during the connection recovery process. This delay apply right after connection loss, that is, if Xows encounter abnormal socket close, it will waits this delay before trying to reconnect. Notice that browser may apply a throttling mechanism that will actually make this delay longer after several failed attempts.
+This define the delay, in **seconds**, Xows waits between each reconnect attempts during the connection recovery process. This delay apply right after connection loss, that is, if Xows encounter abnormal socket close, it will waits this delay before trying to reconnect. Notice that browser may apply a throttling mechanism that will actually make this delay longer after several failed attempts.
 
 ## Interface (GUI) options
 
