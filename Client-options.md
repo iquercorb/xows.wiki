@@ -42,7 +42,7 @@ This is used to enforce the XMPP host domain for users login. Setting this optio
 
 #### `login_sasl_store`
 ``` js
-"login_sasl_store"    : "",           //< Allow SASL authentication data storage for auto-login
+"login_sasl_store"    : false,         //< Allow SASL authentication data storage for auto-login
 ```
 Enables SASL authentication data to be saved in browser's local storage to allow automatic login feature. If this options is disabled, the automatic login feature will be possible only on browsers that implements the proper feature of the Credential Management API (mostly, WebKit based browsers). Also, for security reasons, this feature only store authentication data the `SCRAM-SHA-1` and the (deprectaed) `DIGEST-MD5` mechanisms. It will not work with `PLAIN` mechanism.
 
